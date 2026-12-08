@@ -1,0 +1,60 @@
+appId: local.onul.player
+productName: 오늘 플레이어
+copyright: 오늘 플레이어
+directories:
+  output: release
+  buildResources: build
+electronLanguages: [ko, en-US]
+asar: true
+npmRebuild: false
+publish: null
+files:
+  - dist/**/*
+  - package.json
+  - "!**/*.map"
+fileAssociations:
+  - ext: webm
+    name: OnulPlayer.webm
+    description: WebM 동영상
+    mimeType: video/webm
+    role: Viewer
+  - ext: mp4
+    name: OnulPlayer.mp4
+    description: MP4 동영상
+    mimeType: video/mp4
+    role: Viewer
+# 배포본에서는 Node 실행·디버그 경로를 닫고, asar 안의 앱만 실행한다.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+win:
+  icon: build/icon.ico
+  executableName: OnulPlayer
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  artifactName: OnulPlayer-Setup-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  # 자동 업데이트가 없으므로 권한 상승 도우미를 넣지 않는다.
+  packElevateHelper: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 오늘 플레이어
+  installerLanguages: [ko_KR]
+  language: "1042"
+  include: build/installer.nsh
+mac:
+  category: public.app-category.video
+  target: [dmg]
+linux:
+  category: AudioVideo
+  executableName: onul-player
+  target: [AppImage]

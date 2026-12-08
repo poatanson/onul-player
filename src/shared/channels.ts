@@ -1,0 +1,21 @@
+export const CHANNELS = {
+  init: 'app:init',
+  openFiles: 'open:files',
+  openFolder: 'open:folder',
+  openDropped: 'open:dropped',
+  load: 'media:load',
+  diagnose: 'media:diagnose',
+  markPlayed: 'media:mark-played',
+  savePosition: 'media:save-position',
+  recents: 'recents:list',
+  clearRecents: 'recents:clear',
+  saveVolume: 'settings:volume',
+  openSubtitle: 'subtitle:open',
+  loadSubtitle: 'subtitle:load',
+  setFullscreen: 'window:fullscreen',
+  setAlwaysOnTop: 'window:always-on-top',
+  // main → renderer
+  opened: 'event:opened',
+  windowState: 'event:window-state',
+  loadProgress: 'event:load-progress',
+} as const;

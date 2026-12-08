@@ -1,0 +1,51 @@
+{
+  "name": "onul-player",
+  "productName": "오늘 플레이어",
+  "version": "1.0.0",
+  "description": "인터넷 없이 동작하는 WebM/MP4 동영상 플레이어",
+  "author": "onul-player",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/index.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "install-electron --no",
+    "build:renderer": "vite build --config vite.config.ts",
+    "build:main": "vite build --config vite.main.config.ts",
+    "build:preload": "vite build --config vite.preload.config.ts",
+    "build": "npm run build:renderer && npm run build:main && npm run build:preload",
+    "dev": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "test:unit": "playwright test --project=unit",
+    "test:e2e": "npm run build && playwright test --project=e2e",
+    "test:packaged": "playwright test --project=packaged",
+    "icon": "node scripts/make-icon.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "check": "npm run typecheck && npm run lint && npm run fixtures && npm run test:unit && npm run test:e2e"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "ffmpeg-static": "5.3.0",
+    "globals": "17.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0"
+  }
+}
